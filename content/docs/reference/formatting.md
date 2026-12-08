@@ -477,7 +477,7 @@ How a union and an intersection lay out, in every type position. One option cove
 
 | Key | Default | Values |
 |---|---|---|
-| `expand` | `"auto"` | `"auto"`, `"always"`, `"never"` |
+| `expand` | `"auto"` | `"auto"`, `"always"`, `"never"`, `"fill"` |
 
 `auto` keeps the chain on one line while it fits `column_width`, and opens one member per line past it, as stylua does. A table type inside follows [`table_types.width`](#table-types-width). A table type that opens keeps the chain on its lines, so `{ ... } & Base` keeps its layout. `always` puts every member on its own line whatever its width.
 
@@ -489,6 +489,15 @@ type AddFunction =
 ```
 
 Before 0.10, `auto` kept the chain on one line at every width. `never` asks for one line, and `column_width` still outranks it: a line that runs off the screen is not the one line the option asked for.
+
+`fill` puts as many members on a line as `column_width` allows. Each line after the first is indented and starts with the operator. Use it for a long union of string literals, which `auto` opens one member per line.
+
+```luau
+-- fill, column_width = 60
+type Example = "12345" | "12345" | "12345" | "12345"
+	| "12345" | "12345" | "12345" | "12345" | "12345"
+	| "12345" | "12345" | "12345" | "12345"
+```
 
 ### `unused_imports`
 
